@@ -13,5 +13,12 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the SiriusXM integration, created from the Gladys JavaScript template.
+- A SiriusXM device (music category) exposing the playback state, title and artist of a configured channel, polled from the SiriusXM cloud.
+- Scene trigger `track_changed`, scene action `refresh_now_playing` and dashboard widget `now_playing`.
+- English, French, German and Spanish manifest texts and documentation, and a cover image.
+
+### Removed
+
+- The template's demo devices (weather station, plug, light, switch, camera, motion sensor), their actions, scene entries and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-siriusxm/commits/main
