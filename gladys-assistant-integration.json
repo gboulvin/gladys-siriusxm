@@ -3,176 +3,235 @@
   "type": "device",
   "name": "SiriusXM",
   "description": {
-    "en": "Radio satellite",
-    "fr": "Intégration SiriusXM pour Gladys Assistant.",
-    "de": "SiriusXM-Integration für Gladys Assistant.",
-    "es": "Integración de SiriusXM para Gladys Assistant."
+    "en": "Satellite radio: see what your SiriusXM channel plays",
+    "fr": "Radio satellite : voyez ce que joue votre chaîne SiriusXM",
+    "de": "Satellitenradio: sehen, was Ihr SiriusXM-Sender spielt",
+    "es": "Radio satelital: vea lo que suena en su canal SiriusXM"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-siriusxm:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-siriusxm/main/cover.png",
   "categories": ["multimedia"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Pick the SiriusXM channel to follow. Gladys reads its current track from the SiriusXM cloud.",
+        "fr": "Choisissez la chaîne SiriusXM à suivre. Gladys lit son morceau en cours depuis le cloud SiriusXM.",
+        "de": "Wählen Sie den SiriusXM-Sender. Gladys liest den aktuellen Titel aus der SiriusXM-Cloud.",
+        "es": "Elija el canal de SiriusXM. Gladys lee la canción actual desde la nube de SiriusXM."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.siriusxm.com/",
+          "label": {
+            "en": "SiriusXM",
+            "fr": "SiriusXM",
+            "de": "SiriusXM",
+            "es": "SiriusXM"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "channel",
+      "type": "string",
+      "label": {
+        "en": "Channel",
+        "fr": "Chaîne",
+        "de": "Sender",
+        "es": "Canal"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Identifier of the channel to follow.",
+        "fr": "Identifiant de la chaîne à suivre.",
+        "de": "Kennung des Senders, dem gefolgt wird.",
+        "es": "Identificador del canal a seguir."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "placeholder": {
+        "en": "e.g. siriusxmhits1",
+        "fr": "ex. siriusxmhits1",
+        "de": "z. B. siriusxmhits1",
+        "es": "p. ej. siriusxmhits1"
+      },
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": "siriusxmhits1"
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the current track is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du morceau en cours, en secondes (une minute minimum).",
+        "de": "Wie oft der aktuelle Titel gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Con qué frecuencia se lee la canción actual, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
-  "actions": [
-    {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
-    }
-  ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "track_changed",
+      "label": {
+        "en": "Track changed",
+        "fr": "Morceau changé",
+        "de": "Titel gewechselt",
+        "es": "Canción cambiada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The channel started playing a new track.",
+        "fr": "La chaîne a démarré un nouveau morceau.",
+        "de": "Der Sender spielt einen neuen Titel.",
+        "es": "El canal empezó una nueva canción."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "key": "artist",
+          "type": "string",
+          "label": {
+            "en": "Artist contains",
+            "fr": "Artiste contenant",
+            "de": "Künstler enthält",
+            "es": "Artista contiene"
+          },
+          "placeholder": {
+            "en": "e.g. Queen",
+            "fr": "ex. Queen",
+            "de": "z. B. Queen",
+            "es": "p. ej. Queen"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "title",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Title",
+            "fr": "Titre",
+            "de": "Titel",
+            "es": "Título"
+          }
+        },
+        {
+          "key": "artist",
+          "type": "string",
+          "label": {
+            "en": "Artist",
+            "fr": "Artiste",
+            "de": "Künstler",
+            "es": "Artista"
+          }
+        },
+        {
+          "key": "channel",
+          "type": "string",
+          "label": {
+            "en": "Channel",
+            "fr": "Chaîne",
+            "de": "Sender",
+            "es": "Canal"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "refresh_now_playing",
+      "label": {
+        "en": "Read now playing",
+        "fr": "Lire le morceau en cours",
+        "de": "Aktuellen Titel lesen",
+        "es": "Leer la canción actual"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Reads the current track of a channel and returns it.",
+        "fr": "Lit le morceau en cours d'une chaîne et le renvoie.",
+        "de": "Liest den aktuellen Titel eines Senders und gibt ihn zurück.",
+        "es": "Lee la canción actual de un canal y la devuelve."
       },
       "timeout_seconds": 15,
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "key": "channel",
+          "type": "string",
+          "label": {
+            "en": "Channel (default: configured one)",
+            "fr": "Chaîne (par défaut : celle configurée)",
+            "de": "Sender (Standard: der konfigurierte)",
+            "es": "Canal (por defecto: el configurado)"
+          }
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "title",
+          "type": "string",
+          "label": {
+            "en": "Title",
+            "fr": "Titre",
+            "de": "Titel",
+            "es": "Título"
+          }
+        },
+        {
+          "key": "artist",
+          "type": "string",
+          "label": {
+            "en": "Artist",
+            "fr": "Artiste",
+            "de": "Künstler",
+            "es": "Artista"
+          }
+        },
+        {
+          "key": "playing",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Playing",
+            "fr": "En lecture",
+            "de": "Wiedergabe",
+            "es": "En reproducción"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "now_playing",
+      "label": {
+        "en": "Now playing",
+        "fr": "En cours de lecture",
+        "de": "Aktuelle Wiedergabe",
+        "es": "Reproduciendo ahora"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Current title and artist of the channel, with a refresh button.",
+        "fr": "Titre et artiste en cours de la chaîne, avec un bouton d'actualisation.",
+        "de": "Aktueller Titel und Künstler des Senders, mit Aktualisieren-Knopf.",
+        "es": "Título y artista actuales del canal, con botón de actualización."
+      },
+      "icon": "radio",
       "action_timeout_seconds": 15
     }
   ]

@@ -1,6 +1,6 @@
 # SiriusXM
 
-Radio satellite
+Satellite radio: see what your SiriusXM channel plays.
 
 ## Installation
 
@@ -10,11 +10,22 @@ Radio satellite
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and fill in:
+
+- **Channel**: the identifier of the SiriusXM channel to follow (default `siriusxmhits1`).
+- **Refresh interval**: how often the current track is read, in seconds (60 to 3600).
+
+The integration reads the SiriusXM cloud: it needs an Internet connection and works worldwide, wherever the service is reachable. No account is requested.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Go to **Discovery**, add the **SiriusXM** device: it exposes the playback state, the title and the artist of the channel (read only).
+
+## Scenes and dashboards
+
+- **Trigger** _Track changed_: fires when the channel starts a new track. Optional filter on the artist; variables `title`, `artist` and `channel`.
+- **Action** _Read now playing_: reads the current track of a channel (the configured one by default) and returns `title`, `artist` and `playing` to the next actions.
+- **Widget** _Now playing_: title, artist, channel and a refresh button.
 
 ## Help
 
