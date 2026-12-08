@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-08
+
 ### Added
 
 - First version of the SiriusXM integration, created from the Gladys JavaScript template.
@@ -21,4 +23,5 @@ the notes of the version's GitHub Release.
 
 - The template's demo devices (weather station, plug, light, switch, camera, motion sensor), their actions, scene entries and widget.
 
-[Unreleased]: https://github.com/gboulvin/gladys-siriusxm/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-siriusxm/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-siriusxm/releases/tag/v1.1.0
